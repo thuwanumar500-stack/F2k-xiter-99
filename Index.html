@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥💀 F2K XITER STORE 💀🔥</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background: radial-gradient(circle at top, #120018, #050505);
+color:white;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:15px;
+background:#0a0a0a;
+border-bottom:2px solid #bc13fe;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+text-shadow:0 0 15px #bc13fe;
+}
+
+/* MENU */
+.menu{
+display:flex;
+justify-content:center;
+gap:10px;
+padding:10px;
+background:#0a0a0a;
+position:sticky;
+top:0;
+}
+
+.menu button{
+padding:10px 14px;
+border:none;
+border-radius:10px;
+background:#111;
+color:white;
+cursor:pointer;
+}
+
+.menu button.active{
+background:#bc13fe;
+box-shadow:0 0 10px #bc13fe;
+}
+
+/* SEARCH */
+.search{
+text-align:center;
+padding:10px;
+}
+
+.search input{
+width:80%;
+padding:12px;
+border-radius:12px;
+border:1px solid #bc13fe;
+background:#111;
+color:white;
+outline:none;
+}
+
+/* SECTION */
+.section{
+display:none;
+padding:10px;
+}
+
+.section.active{
+display:block;
+}
+
+/* CARD */
+.card{
+background:#111;
+border:1px solid #bc13fe;
+margin:10px;
+padding:10px;
+border-radius:10px;
+text-align:center;
+}
+
+.price{
+color:#bc13fe;
+font-weight:bold;
+}
+
+.buy{
+display:inline-block;
+margin-top:8px;
+padding:8px 12px;
+background:white;
+color:black;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="logo">🔥💀 F2K XITER STORE 💀🔥</div>
+</header>
+
+<!-- MENU -->
+<div class="menu">
+<button class="active" onclick="show('android',this)">ANDROID</button>
+<button onclick="show('ios',this)">iOS</button>
+<button onclick="show('pc',this)">PC</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search">
+<input type="text" id="searchBox" onkeyup="search()" placeholder="Search... 🔍">
+</div>
+
+<!-- SECTIONS -->
+<div id="android" class="section active"></div>
+<div id="ios" class="section"></div>
+<div id="pc" class="section"></div>
+
+<script>
+
+const number="94769416987";
+
+const data={
+android:[
+"REGEDIT — $5","DRIP CLIENT — $10","POTO — $11",
+"HG CHEAT — $12","HOLOGRAM — $5","DRAG SENSI — $3","DRAG HS & OPTIMIZE — $10"
+],
+ios:[
+"FLOURITE — $15","DNS DRAG HS — $3","DRAG SENSI — $3",
+"DRAG HS IMAZING — $5","NECK HS IMAZING — $5",
+"AIMBOT HS IMAZING — $7","BODY HS IMAZING — $7",
+"HOLOGRAM IMAZING — $5","DRAG HS & OPTIMIZE — $6"
+],
+pc:[
+"CHAMS LIFE TIME — $5","AIMBOT LIFE TIME — $8","MOD MENU — $10"
+]
+};
+
+/* LOAD PRODUCTS */
+function load(){
+for(let cat in data){
+let box=document.getElementById(cat);
+
+data[cat].forEach(item=>{
+let [name,price]=item.split("—");
+
+box.innerHTML+=`
+<div class="card item">
+<h3>${name}</h3>
+<div class="price">${price}</div>
+<a class="buy" href="https://wa.me/${number}?text=${encodeURIComponent('Hello F2K XITER 👋\nI want to buy: '+name+'\nPrice: '+price)}" target="_blank">BUY</a>
+</div>
+`;
+});
+}
+}
+load();
+
+/* TAB SWITCH */
+function show(id,btn){
+
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+
+/* SEARCH */
+function search(){
+let val=document.getElementById("searchBox").value.toLowerCase();
+
+document.querySelectorAll(".item").forEach(card=>{
+card.style.display = card.innerText.toLowerCase().includes(val) ? "block":"none";
+});
+}
+
+</script>
+
+</body>
+</html>
